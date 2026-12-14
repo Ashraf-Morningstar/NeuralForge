@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="nbg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090f1d"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+    <linearGradient id="nhex" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#nbg)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2.5"/>
+  <polygon points="64,22 100,43 100,85 64,106 28,85 28,43" stroke="url(#nhex)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M64 64L64 22M64 64L100 43M64 64L100 85M64 64L64 106M64 64L28 85M64 64L28 43" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.85"/>
+  <circle cx="64" cy="64" r="10" fill="url(#nhex)"/>
+  <circle cx="64" cy="64" r="4.5" fill="#f8fafc"/>
+  <circle cx="64" cy="22" r="5" fill="#38bdf8"/>
+  <circle cx="100" cy="43" r="5" fill="#38bdf8"/>
+  <circle cx="100" cy="85" r="5" fill="#38bdf8"/>
+  <circle cx="64" cy="106" r="5" fill="#38bdf8"/>
+  <circle cx="28" cy="85" r="5" fill="#38bdf8"/>
+  <circle cx="28" cy="43" r="5" fill="#38bdf8"/>
+</svg>

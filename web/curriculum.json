@@ -1,0 +1,296 @@
+{
+  "categories": [
+    {
+      "id": "swe-languages",
+      "track": "swe",
+      "title": "1. SWE Core Languages",
+      "lessons": [
+        {
+          "id": "swe-python-go-rust",
+          "title": "Python, Go & Rust Systems",
+          "language": "rust",
+          "summary": "Compare Python productivity, Go goroutine concurrency, and Rust zero-cost memory safety.",
+          "keyPoints": [
+            "Python: rapid prototyping, automation, FastAPI & AI/ML ecosystem.",
+            "Go (Golang): fast compilation, single static binaries, goroutines & channels.",
+            "Rust: ownership/borrowing guarantees memory safety with zero garbage collector."
+          ],
+          "code": "fn main() {\n    let stack = [\"Python\", \"Java\", \"C++\", \"C#\", \"Go\", \"Rust\", \"TypeScript\", \"SQL\"];\n    println!(\"SWE Languages ({}): {:?}\", stack.len(), stack);\n}",
+          "quiz": {
+            "question": "How does Rust prevent data races and dangling pointers without a garbage collector?",
+            "options": ["Compile-time ownership, borrowing, and lifetimes", "Runtime Java VM", "Disabling functions", "Global mutex on every variable"],
+            "answerIndex": 0,
+            "explanation": "Rust enforces ownership and borrowing rules at compile time."
+          }
+        },
+        {
+          "id": "swe-java-cpp-csharp",
+          "title": "Java, C++, C# & TypeScript/SQL",
+          "language": "java",
+          "summary": "Enterprise JVM (Java), high-frequency C++, .NET C#, typed JS (TypeScript), and SQL.",
+          "keyPoints": [
+            "Java 21: virtual threads, Spring Boot, IntelliJ IDEA.",
+            "C++20: RAII, templates, CLion/Visual Studio, high-throughput engines & CUDA extensions.",
+            "C# (.NET 8): LINQ, async/await, ASP.NET Core, Visual Studio.",
+            "JavaScript / TypeScript & SQL power web UIs, APIs, and relational schemas."
+          ],
+          "code": "import java.util.List;\npublic class Main {\n    public static void main(String[] args) {\n        var langs = List.of(\"Java 21\", \"C++\", \"C#\", \"TypeScript\", \"SQL\");\n        System.out.println(\"Enterprise & Systems Stack: \" + String.join(\" | \", langs));\n    }\n}",
+          "quiz": {
+            "question": "Which C++ idiom ties resource cleanup (memory, file handles, locks) to object scope lifetime?",
+            "options": ["RAII (Resource Acquisition Is Initialization)", "Garbage Collection", "CSS Box Model", "MapReduce"],
+            "answerIndex": 0,
+            "explanation": "RAII guarantees deterministic cleanup via destructors when objects leave scope."
+          }
+        }
+      ]
+    },
+    {
+      "id": "swe-architecture",
+      "track": "swe",
+      "title": "2. System Design & Architecture",
+      "lessons": [
+        {
+          "id": "swe-dsa-oop-patterns",
+          "title": "DSA, OOP & Design Patterns",
+          "language": "go",
+          "summary": "Master Big-O complexity, trees/graphs/heaps, SOLID OOP, and Factory/Strategy/Observer patterns.",
+          "keyPoints": [
+            "DSA: hash maps O(1), binary search O(log n), heaps, tries, BFS/DFS, dynamic programming.",
+            "OOP & SOLID: Single Responsibility, Open/Closed, Liskov, Interface Segregation, Dependency Inversion.",
+            "Design Patterns: Strategy, Factory, Singleton, Adapter, Observer, Circuit Breaker."
+          ],
+          "code": "package main\nimport \"fmt\"\n\n// Strategy Pattern in Go\ntype RateLimiter interface { Allow(id string) bool }\ntype TokenBucket struct{ limit int }\nfunc (t TokenBucket) Allow(id string) bool { return len(id) > 0 && t.limit > 0 }\n\nfunc main() {\n\tvar rl RateLimiter = TokenBucket{limit: 100}\n\tfmt.Println(\"Request allowed:\", rl.Allow(\"user-42\"))\n}",
+          "quiz": {
+            "question": "What is the average time complexity of hash table lookup and insertion?",
+            "options": ["O(1)", "O(n^2)", "O(n log n)", "O(2^n)"],
+            "answerIndex": 0,
+            "explanation": "With a good hash function and load factor, hash maps average O(1) lookup/insert."
+          }
+        },
+        {
+          "id": "swe-microservices-apis",
+          "title": "Microservices, REST, GraphQL, gRPC & OS/Networking",
+          "language": "javascript",
+          "summary": "Design scalable distributed systems with HTTP/REST, GraphQL, Protocol Buffers/gRPC, DNS/TCP/TLS, and load balancers.",
+          "keyPoints": [
+            "REST uses JSON over HTTP verbs; GraphQL lets clients query exact fields; gRPC uses HTTP/2 + Protobuf binary framing.",
+            "System Design & Scalability: horizontal scaling, consistent hashing, CDN, read replicas, sharding, CAP theorem.",
+            "OS & Networking: processes vs threads, epoll/kqueue async I/O, TCP 3-way handshake, TLS, virtual memory."
+          ],
+          "code": "const protocols = [\n  { name: 'REST', transport: 'HTTP/1.1 or HTTP/2', payload: 'JSON' },\n  { name: 'GraphQL', transport: 'HTTP POST', payload: 'Typed Graph Query' },\n  { name: 'gRPC', transport: 'HTTP/2', payload: 'Protobuf Binary' }\n];\nconsole.table(protocols);",
+          "quiz": {
+            "question": "Which serialization format and transport protocol power gRPC?",
+            "options": ["Protocol Buffers over HTTP/2", "XML over FTP", "CSV over UDP", "HTML over SMTP"],
+            "answerIndex": 0,
+            "explanation": "gRPC uses Protocol Buffers (Protobuf) for compact binary serialization over multiplexed HTTP/2."
+          }
+        }
+      ]
+    },
+    {
+      "id": "swe-brokers-cache",
+      "track": "swe",
+      "title": "3. Message Brokers & Caching",
+      "lessons": [
+        {
+          "id": "swe-kafka-rabbitmq-redis",
+          "title": "Apache Kafka, RabbitMQ, Redis & Memcached",
+          "language": "python",
+          "summary": "Decouple event-driven services with Kafka & RabbitMQ and cut DB latency with Redis & Memcached.",
+          "keyPoints": [
+            "Apache Kafka: distributed append-only commit log with partitions & consumer groups for high-throughput streaming.",
+            "RabbitMQ: AMQP smart broker with exchanges, routing keys, dead-letter queues, and task acks.",
+            "Redis: in-memory data structures (strings, hashes, sorted sets, streams, pub/sub) + persistence.",
+            "Memcached: ultra-simple multi-threaded key-value RAM cache."
+          ],
+          "code": "cache = {}\ndef get_user(uid):\n    if uid in cache:\n        return f'CACHE_HIT({uid}) -> {cache[uid]}'\n    cache[uid] = {'id': uid, 'tier': 'pro'}\n    return f'DB_LOAD({uid}) -> cached in Redis/Memcached'\n\nprint(get_user('u1'))\nprint(get_user('u1'))",
+          "quiz": {
+            "question": "How does Apache Kafka achieve horizontal consumer scalability and replayability?",
+            "options": ["Partitioned immutable commit logs with tracked consumer offsets", "Deleting messages before delivery", "Storing data only in browser cookies", "Single-threaded SQL locks"],
+            "answerIndex": 0,
+            "explanation": "Kafka persists ordered topic partitions on disk and tracks consumer offsets for replay and parallel consumption."
+          }
+        }
+      ]
+    },
+    {
+      "id": "swe-devops-tools",
+      "track": "swe",
+      "title": "4. DevOps, Cloud & SWE IDEs",
+      "lessons": [
+        {
+          "id": "swe-devops-observability",
+          "title": "Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, Cloud & Observability",
+          "language": "bash",
+          "summary": "Automate infra and CI/CD across AWS, GCP, Azure with Terraform, Jenkins, GitHub Actions, Prometheus & Grafana.",
+          "keyPoints": [
+            "Docker & Kubernetes orchestrate containers; Terraform defines Infrastructure as Code (IaC).",
+            "Jenkins & GitHub Actions automate build/test/deploy pipelines.",
+            "Prometheus scrapes time-series metrics; Grafana visualizes dashboards & alerts.",
+            "IDEs & Collaboration: IntelliJ IDEA, Visual Studio, VS Code, CLion, Git, Jira."
+          ],
+          "code": "echo \"SWE DevOps Stack:\"\necho \"  IaC: Terraform | CI: Jenkins & GitHub Actions\"\necho \"  Cloud: AWS, GCP, Azure | Metrics: Prometheus + Grafana\"\necho \"  IDEs: IntelliJ IDEA, Visual Studio, VS Code, CLion | Git + Jira\"",
+          "quiz": {
+            "question": "Which pair is standard for scraping application metrics and plotting real-time dashboards?",
+            "options": ["Prometheus + Grafana", "Memcached + Jira", "CLion + CSS", "SQLite + HTML"],
+            "answerIndex": 0,
+            "explanation": "Prometheus collects/queries time-series metrics and Grafana renders dashboards and alerts."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-languages-math",
+      "track": "ai",
+      "title": "5. AI Core Languages & Math",
+      "lessons": [
+        {
+          "id": "ai-python-cpp-r-mojo",
+          "title": "Python, C++, R, SQL & Mojo",
+          "language": "python",
+          "summary": "AI core languages from Python & R research to C++ kernels, SQL feature pipelines, and Mojo.",
+          "keyPoints": [
+            "Python drives PyTorch/TensorFlow/Hugging Face; C++ powers CUDA kernels & inference engines.",
+            "R excels at statistical modeling; SQL builds analytical feature tables.",
+            "Mojo combines Pythonic syntax with MLIR/LLVM systems performance for AI kernels."
+          ],
+          "code": "ai_langs = {'Python': 'PyTorch/LLMs', 'C++': 'CUDA/Inference', 'R': 'Statistics', 'SQL': 'Features/pgvector', 'Mojo': 'High-speed AI kernels'}\nfor k, v in ai_langs.items():\n    print(f'{k:8s} -> {v}')",
+          "quiz": {
+            "question": "Why is C++ heavily used underneath Python AI frameworks like PyTorch?",
+            "options": ["For low-level memory control and fast CPU/CUDA tensor kernels", "To render HTML CSS", "To replace Git", "Because Python cannot print text"],
+            "answerIndex": 0,
+            "explanation": "Python provides the ergonomic API while C++/CUDA executes the compute-intensive tensor math."
+          }
+        },
+        {
+          "id": "ai-math-foundations",
+          "title": "Linear Algebra, Calculus & Probability/Statistics",
+          "language": "python",
+          "summary": "Vectors, matrices, eigenvalues, gradients/chain rule, Bayes theorem, and distributions.",
+          "keyPoints": [
+            "Linear Algebra: dot products, matrix multiplication, SVD, cosine similarity for embeddings.",
+            "Calculus: partial derivatives, chain rule (backpropagation), gradient descent & Adam.",
+            "Probability & Statistics: Bayes theorem, Gaussian/softmax distributions, cross-entropy loss, A/B testing."
+          ],
+          "code": "import math\n# Cosine similarity (Linear Algebra) & Softmax (Probability)\na, b = [1.0, 2.0, 3.0], [1.0, 2.0, 2.5]\ndot = sum(x*y for x, y in zip(a, b))\ncos_sim = dot / (math.sqrt(sum(x*x for x in a)) * math.sqrt(sum(y*y for y in b)))\nlogits = [2.0, 1.0, 0.1]\nexps = [math.exp(x) for x in logits]\nprobs = [round(e / sum(exps), 4) for e in exps]\nprint('Cosine Similarity:', round(cos_sim, 4))\nprint('Softmax Probs:', probs)",
+          "quiz": {
+            "question": "Which calculus rule enables backpropagation to compute gradients across neural network layers?",
+            "options": ["The Chain Rule", "Pythagorean Theorem", "L'Hopital's Rule only", "CAP Theorem"],
+            "answerIndex": 0,
+            "explanation": "Backpropagation applies the multivariable chain rule layer-by-layer from loss back to weights."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-data-ml-dl",
+      "track": "ai",
+      "title": "6. Data Science, ML & Deep Learning",
+      "lessons": [
+        {
+          "id": "ai-data-libs",
+          "title": "NumPy, Pandas, SciPy, Matplotlib & Seaborn",
+          "language": "python",
+          "summary": "Vectorized arrays, DataFrames, scientific optimization, and exploratory visualization.",
+          "keyPoints": [
+            "NumPy provides contiguous n-dimensional arrays (`ndarray`) and broadcasting.",
+            "Pandas cleans, joins, and aggregates tabular datasets via DataFrames.",
+            "SciPy, Matplotlib, and Seaborn handle statistics, distributions, and publication charts."
+          ],
+          "code": "# Pure Python fallback + NumPy-style normalization pattern\nfeatures = [10, 20, 30, 40, 50]\nmean = sum(features) / len(features)\nstd = (sum((x - mean) ** 2 for x in features) / len(features)) ** 0.5\nz_scores = [round((x - mean) / std, 3) for x in features]\nprint('Normalized z-scores:', z_scores)",
+          "quiz": {
+            "question": "Why are NumPy operations dramatically faster than Python for-loops on numbers?",
+            "options": ["Contiguous typed memory + vectorized C/SIMD routines", "It runs inside a web browser iframe", "It skips multiplication", "It stores numbers as HTML strings"],
+            "answerIndex": 0,
+            "explanation": "NumPy executes vectorized operations in compiled C/SIMD loops over contiguous typed buffers."
+          }
+        },
+        {
+          "id": "ai-ml-dl-frameworks",
+          "title": "PyTorch, TensorFlow, Keras, Scikit-learn, XGBoost, LightGBM & JAX",
+          "language": "python",
+          "summary": "Choose the right tool: Scikit-learn/XGBoost/LightGBM for tabular ML, PyTorch/TensorFlow/Keras/JAX for deep learning.",
+          "keyPoints": [
+            "Scikit-learn: linear/logistic regression, random forests, SVM, k-means, pipelines.",
+            "XGBoost & LightGBM: gradient-boosted decision trees that dominate structured tabular competitions.",
+            "PyTorch, TensorFlow/Keras, and JAX: autograd, Transformers, CNNs, and XLA JIT compilation."
+          ],
+          "code": "# Simple 1-step gradient descent update (PyTorch / JAX core loop)\nw, x, y_true, lr = 0.5, 2.0, 5.0, 0.1\nfor step in range(5):\n    y_pred = w * x\n    loss = (y_pred - y_true) ** 2\n    grad = 2 * (y_pred - y_true) * x\n    w -= lr * grad\n    print(f'step {step}: w={w:.3f}, loss={loss:.4f}')",
+          "quiz": {
+            "question": "Which family of algorithms do XGBoost and LightGBM implement for high-accuracy tabular ML?",
+            "options": ["Gradient Boosted Decision Trees (GBDT)", "K-Nearest Neighbors only", "HTML Rendering", "DNS Routing"],
+            "answerIndex": 0,
+            "explanation": "Both XGBoost and LightGBM are high-performance Gradient Boosted Decision Tree libraries."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-genai-vectordb",
+      "track": "ai",
+      "title": "7. GenAI, LLMs, Agents & Vector DBs",
+      "lessons": [
+        {
+          "id": "ai-llms-agents",
+          "title": "Transformers, LangChain, LlamaIndex, LangGraph, CrewAI, APIs, Ollama & vLLM",
+          "language": "python",
+          "summary": "Build RAG apps, multi-agent workflows, and high-throughput LLM serving pipelines.",
+          "keyPoints": [
+            "Hugging Face Transformers provides open-weights tokenizers, models, and PEFT/LoRA fine-tuning.",
+            "LangChain, LlamaIndex, LangGraph, and CrewAI orchestrate tool-calling, stateful graphs, and multi-agent teams.",
+            "OpenAI, Anthropic, and Gemini APIs power cloud frontier models; Ollama & vLLM serve local/GPU LLMs fast."
+          ],
+          "code": "# Minimal RAG + Agent Tool-Router Pattern\ntools = {'search_docs': lambda q: f'Context for {q}', 'calc': lambda expr: str(eval(expr))}\ndef agent_step(intent, arg):\n    return tools[intent](arg) if intent in tools else 'Unknown tool'\n\nprint(agent_step('search_docs', 'LangGraph stateful agents'))",
+          "quiz": {
+            "question": "What is the primary purpose of vLLM in production LLM inference?",
+            "options": ["High-throughput GPU serving via PagedAttention and continuous batching", "Drawing CSS borders", "Compiling Rust to WebAssembly", "Managing Jira tickets"],
+            "answerIndex": 0,
+            "explanation": "vLLM uses PagedAttention and continuous batching to dramatically raise LLM token throughput."
+          }
+        },
+        {
+          "id": "ai-vector-dbs",
+          "title": "Pinecone, ChromaDB, Weaviate, Milvus, Qdrant & pgvector",
+          "language": "sql",
+          "summary": "Index dense embeddings and run HNSW / IVF approximate nearest-neighbor semantic search.",
+          "keyPoints": [
+            "Vector DBs store high-dimensional embeddings alongside metadata filters for RAG retrieval.",
+            "Options: Pinecone (managed), ChromaDB (local/embedded), Qdrant (Rust, fast filtering), Weaviate (hybrid BM25+vector), Milvus (distributed scale), pgvector (PostgreSQL extension)."
+          ],
+          "code": "CREATE TABLE doc_chunks (id INTEGER PRIMARY KEY, source TEXT, topic TEXT);\nINSERT INTO doc_chunks (source, topic) VALUES ('rag.md', 'pgvector HNSW'), ('agents.md', 'LangGraph');\nSELECT id, source, topic FROM doc_chunks;",
+          "quiz": {
+            "question": "Which PostgreSQL extension adds native vector similarity search directly inside Postgres tables?",
+            "options": ["pgvector", "PostCSS", "PyGame", "Memcached"],
+            "answerIndex": 0,
+            "explanation": "pgvector adds vector data types and HNSW/IVFFlat indexing directly to PostgreSQL."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-mlops-ides",
+      "track": "ai",
+      "title": "8. MLOps, Compute & AI IDEs",
+      "lessons": [
+        {
+          "id": "ai-mlops-stack",
+          "title": "CUDA, MLflow, W&B, Kubeflow, ONNX, Triton, FastAPI, SageMaker/Vertex AI & AI IDEs",
+          "language": "python",
+          "summary": "Track experiments, export portable ONNX models, serve on Triton/FastAPI, and ship on SageMaker/Vertex AI.",
+          "keyPoints": [
+            "Compute & Portability: NVIDIA CUDA accelerates training; ONNX & Triton Inference Server standardize high-speed serving.",
+            "Experimentation & Pipelines: MLflow, Weights & Biases (W&B), Kubeflow, Docker, FastAPI, AWS SageMaker, Google Vertex AI.",
+            "AI IDEs & Notebooks: JupyterLab / Jupyter Notebook, Google Colab, VS Code, PyCharm, Cursor, Kaggle."
+          ],
+          "code": "mlops_pipeline = [\n  '1. Experiment in JupyterLab / Colab / Kaggle -> track with MLflow & W&B',\n  '2. Export trained PyTorch model -> ONNX',\n  '3. Serve via FastAPI + Docker or Triton Inference Server (CUDA)',\n  '4. Orchestrate & scale via Kubeflow / AWS SageMaker / Vertex AI'\n]\nprint('\\n'.join(mlops_pipeline))",
+          "quiz": {
+            "question": "What does ONNX enable for machine learning models?",
+            "options": ["Portable model representation across frameworks and hardware runtimes", "Hosting static HTML pages", "Managing PostgreSQL schemas", "Replacing Git branches"],
+            "answerIndex": 0,
+            "explanation": "ONNX (Open Neural Network Exchange) provides an interoperable format across PyTorch, TensorFlow, and optimized runtimes like ONNX Runtime / Triton."
+          }
+        }
+      ]
+    }
+  ]
+}

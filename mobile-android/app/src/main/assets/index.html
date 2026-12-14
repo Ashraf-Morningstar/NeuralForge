@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuralForge Android</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #090f1d; color: #f1f5f9; padding: 16px; }
+    h1 { margin: 0 0 8px; font-size: 20px; color: #10b981; }
+    select, textarea, button { width: 100%; border-radius: 10px; border: 1px solid #263759; padding: 10px; box-sizing: border-box; margin-bottom: 10px; font-size: 14px; }
+    select, textarea { background: #10192d; color: #f1f5f9; }
+    textarea { min-height: 180px; font-family: monospace; }
+    button { background: #10b981; color: #fff; font-weight: 700; border: none; }
+    pre { background: #050a14; border: 1px solid #263759; border-radius: 10px; padding: 12px; color: #6ee7b7; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>NeuralForge — SWE &amp; AI Mobile</h1>
+  <select id="sel"></select>
+  <textarea id="code"></textarea>
+  <button onclick="runCode()">Run JavaScript Sandbox</button>
+  <pre id="out">Ready...</pre>
+  <script>
+    const items = [
+      { title: "SWE: DSA, System Design & Kafka", code: "return ['Kafka', 'RabbitMQ', 'Redis', 'Memcached', 'gRPC'].join(' | ');" },
+      { title: "AI: Linear Algebra & Softmax", code: "const xs=[2,1,0.1].map(Math.exp), s=xs.reduce((a,b)=>a+b,0); return 'Softmax: ' + xs.map(v=>(v/s).toFixed(3)).join(', ');" },
+      { title: "GenAI: LangGraph, Qdrant & pgvector", code: "return JSON.stringify({ agents: ['LangChain','LangGraph','CrewAI'], vectorDBs: ['Pinecone','ChromaDB','Qdrant','pgvector'] }, null, 2);" }
+    ];
+    const sel = document.getElementById("sel"), code = document.getElementById("code"), out = document.getElementById("out");
+    items.forEach((x, i) => { const o = document.createElement("option"); o.value = i; o.textContent = x.title; sel.appendChild(o); });
+    sel.onchange = () => { code.value = items[sel.value].code; };
+    code.value = items[0].code;
+    function runCode() { try { out.textContent = String((new Function(code.value))()); } catch (e) { out.textContent = e.message; } }
+  </script>
+</body>
+</html>

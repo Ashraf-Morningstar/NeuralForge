@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuralForge — Software Engineering &amp; AI/ML Engineering Studio</title>
+  <meta name="description" content="NeuralForge is an ultra-fast cross-platform Go-powered learning & engineering studio for Software Engineers and AI/ML Engineers covering Python, Go, Rust, Java, C++, C#, System Design, Kafka, Redis, Docker, PyTorch, LangGraph, Vector DBs, and MLOps." />
+  <meta name="keywords" content="NeuralForge, software engineering, AI engineer, machine learning, Go, Rust, Python, System Design, Kafka, PyTorch, LangChain, LangGraph, Qdrant, pgvector, Docker, Kubernetes" />
+  <meta property="og:title" content="NeuralForge — Complete Software &amp; AI Engineering Studio" />
+  <meta property="og:description" content="Cross-platform Go binary + Android APK + PWA covering SWE Architecture, Message Brokers, ML/DL, Generative AI, Vector DBs, and MLOps." />
+  <meta property="og:image" content="/logo.png" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/logo.png" alt="NeuralForge Logo" class="brand-logo" onerror="this.src='/logo.svg'" />
+        <div class="brand-text">
+          <h1>NeuralForge</h1>
+          <p>SWE + AI/ML Studio</p>
+        </div>
+        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Theme">◐</button>
+      </div>
+
+      <div class="progress-card">
+        <div class="row"><span>Progress</span><strong id="progress-label">0 / 0</strong></div>
+        <div class="bar"><div id="progress-fill" class="fill" style="width:0%"></div></div>
+      </div>
+
+      <div class="track-tabs">
+        <button class="track-btn active" data-track="all" type="button">All</button>
+        <button class="track-btn" data-track="swe" type="button">Software Eng</button>
+        <button class="track-btn" data-track="ai" type="button">AI / ML Eng</button>
+      </div>
+
+      <div class="view-tabs">
+        <button id="tab-learn" class="nav-tab active" type="button">Curriculum &amp; Sandbox</button>
+        <button id="tab-env" class="nav-tab" type="button">System Check &amp; Stack</button>
+      </div>
+
+      <input id="search-input" class="input" type="search" placeholder="Filter (Rust, Kafka, PyTorch, Qdrant...)" />
+      <nav id="curriculum-nav" class="nav"></nav>
+    </aside>
+
+    <main class="main">
+      <section id="view-learn" class="view active">
+        <header class="header">
+          <div>
+            <span id="lesson-cat" class="pill">Category</span>
+            <h2 id="lesson-title">Select a Lesson</h2>
+            <p id="lesson-summary" class="muted"></p>
+          </div>
+          <button id="btn-complete" class="btn btn-secondary" type="button">Mark Completed</button>
+        </header>
+
+        <div class="grid">
+          <div class="panel">
+            <h3>Architecture &amp; Key Concepts</h3>
+            <ul id="lesson-points" class="points"></ul>
+
+            <div class="section">
+              <h3>Knowledge Check</h3>
+              <p id="quiz-q"></p>
+              <div id="quiz-opts" class="opts"></div>
+              <p id="quiz-fb" class="muted"></p>
+            </div>
+
+            <div class="section">
+              <div class="row">
+                <h3>Continuous Voice Study Notes</h3>
+                <button id="btn-voice" class="btn btn-ghost" type="button">🎙 Start Voice Notes</button>
+              </div>
+              <p id="voice-status" class="muted">Zero-drop continuous dictation or manual notes.</p>
+              <textarea id="lesson-notes" class="notes" placeholder="Speak fast or type your SWE / AI architecture notes..."></textarea>
+            </div>
+          </div>
+
+          <div class="panel editor-col">
+            <div class="row">
+              <select id="lang-select" class="select" title="Runtime">
+                <option value="python">Python</option>
+                <option value="go">Go</option>
+                <option value="rust">Rust</option>
+                <option value="java">Java</option>
+                <option value="csharp">C# (.NET 8)</option>
+                <option value="javascript">JavaScript (Node)</option>
+                <option value="typescript">TypeScript</option>
+                <option value="sql">SQL (SQLite)</option>
+                <option value="bash">Bash</option>
+                <option value="html">HTML5 / CSS3</option>
+              </select>
+              <div class="row-gap">
+                <button id="btn-reset" class="btn btn-ghost" type="button">Reset</button>
+                <button id="btn-run" class="btn btn-primary" type="button">Run Code Live</button>
+              </div>
+            </div>
+            <textarea id="code-editor" class="code" spellcheck="false"></textarea>
+            <div class="row"><span class="muted">Output</span><span id="run-status" class="muted"></span></div>
+            <pre id="code-out" class="output">Click "Run Code Live" to execute with your installed runtime.</pre>
+            <iframe id="html-preview" class="preview hidden" title="Preview" sandbox="allow-scripts"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-env" class="view">
+        <header class="header">
+          <div>
+            <span class="pill">System Readiness</span>
+            <h2>SWE &amp; AI/ML Tools Scanner</h2>
+            <p class="muted">Live check of compilers, runtimes, container tools, and Docker Compose stacks.</p>
+          </div>
+          <button id="btn-refresh-env" class="btn btn-primary" type="button">Re-Scan Environment</button>
+        </header>
+        <div id="env-list" class="env-grid"></div>
+        <div class="panel" style="margin-top:16px;">
+          <h3>One-Command Docker SWE + AI Stack (templates/docker-swe-ai/docker-compose.yml)</h3>
+          <pre class="output">Includes: Apache Kafka (Redpanda), RabbitMQ, Redis, Memcached, Postgres + pgvector, ChromaDB, Qdrant, Prometheus, Grafana, and MLflow.
+Run: cd templates/docker-swe-ai &amp;&amp; docker compose up -d</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

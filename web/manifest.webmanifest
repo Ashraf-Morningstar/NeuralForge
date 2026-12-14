@@ -1,0 +1,13 @@
+{
+  "name": "NeuralForge — Software & AI Engineering Studio",
+  "short_name": "NeuralForge",
+  "description": "Cross-platform Go-powered studio for Software Engineers and AI/ML Engineers: live multi-language sandbox, system design, ML/LLMs, Docker stacks, and continuous voice notes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090f1d",
+  "theme_color": "#10b981",
+  "icons": [
+    { "src": "/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
